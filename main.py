@@ -31,6 +31,7 @@ def write_then_confirm(target, text):
         with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as out:
             out.write(text + "\n")
         os.replace(staging, target)
+        os.chmod(target, 0o644)
     except BaseException:
         Path(staging).unlink(missing_ok=True)
         raise
